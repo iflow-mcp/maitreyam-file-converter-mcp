@@ -23,8 +23,7 @@ except OSError:
 mcp = FastMCP(
     name="document-converter",
     host="127.0.0.1",
-    port=5000,
-    timeout=30
+    port=5000
 )
 
 
@@ -117,8 +116,7 @@ def convert_document(
         return f"Error during conversion: {error_message}"
 
 
-
-if __name__ == "__main__":
+def main():
     logging.info(f"Starting Document Converter MCP server on http://0.0.0.0:{mcp.settings.port}/sse ...")
     try:
         mcp.run()
@@ -126,3 +124,6 @@ if __name__ == "__main__":
         logging.info("Server interrupted by user.")
     finally:
         logging.info("MCP Server stopped.")
+
+if __name__ == "__main__":
+    main()

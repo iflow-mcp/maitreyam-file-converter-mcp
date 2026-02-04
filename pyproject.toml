@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_maitreyam-file-converter-mcp"
+version = "0.1.0"
+description = "A Python-based MCP server that provides powerful document conversion capabilities via Pandoc"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp",
+    "pypandoc",
+]
+
+[project.scripts]
+iflow-mcp_maitreyam-file-converter-mcp = "pandoc_mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
